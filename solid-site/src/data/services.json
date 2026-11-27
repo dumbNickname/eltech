@@ -1,0 +1,72 @@
+{
+  "elektryka": [
+    {
+      "icon": "plug",
+      "title": "Nowe instalacje elektryczne",
+      "text": "Dom albo mieszkanie od stanu surowego: rozplanowanie gniazd i obwodów, przewody, osprzęt, rozdzielnica, pomiary na koniec.",
+      "href": "/instalacje-elektryczne"
+    },
+    {
+      "icon": "refresh",
+      "title": "Wymiana starej instalacji",
+      "text": "Aluminium, dwie żyły bez ochronnego, korki w przedpokoju. Wymieniam całość albo po kawałku, przy remoncie.",
+      "href": "/instalacje-elektryczne"
+    },
+    {
+      "icon": "board",
+      "title": "Rozdzielnice",
+      "text": "Wymiana starej tablicy na nową, z różnicówkami i opisanym każdym obwodem. Montaż od zera w nowych budynkach.",
+      "href": "/rozdzielnice"
+    },
+    {
+      "icon": "gauge",
+      "title": "Pomiary elektryczne",
+      "text": "Rezystancja izolacji, impedancja pętli zwarcia, test różnicówek. Z protokołem do odbioru, banku albo ubezpieczyciela.",
+      "href": "/pomiary-elektryczne"
+    },
+    {
+      "icon": "bulb",
+      "title": "Oświetlenie",
+      "text": "Oczka, szynoprzewody, taśmy LED, lampy na antresoli, oświetlenie elewacji, ogrodu i wjazdu.",
+      "href": "/instalacje-elektryczne"
+    },
+    {
+      "icon": "heat",
+      "title": "Ogrzewanie i AGD",
+      "text": "Maty grzewcze, ogrzewanie elektryczne, podłączenie płyty indukcyjnej, piekarnika i innego AGD.",
+      "href": "/instalacje-elektryczne"
+    }
+  ],
+  "teletechnika": [
+    {
+      "icon": "shield",
+      "title": "Alarmy",
+      "text": "Czujki, sygnalizatory i centrala, z obsługą z telefonu. Rozmieszczenie dobrane do domu, nie do katalogu.",
+      "href": "/teletechnika"
+    },
+    {
+      "icon": "camera",
+      "title": "Monitoring CCTV",
+      "text": "Kamery IP, rejestrator, podgląd w telefonie. Kable prowadzę razem z elektryką, więc nic nie wisi po elewacji.",
+      "href": "/teletechnika"
+    },
+    {
+      "icon": "intercom",
+      "title": "Domofony i wideodomofony",
+      "text": "Przy furtce domu jednorodzinnego i w budynkach wielorodzinnych, z otwieraniem bramy i furtki.",
+      "href": "/teletechnika"
+    },
+    {
+      "icon": "network",
+      "title": "Sieci LAN",
+      "text": "Skrętka do pokoi, szafka teletechniczna, punkty pod Wi-Fi i telewizję. Każde gniazdo opisane i sprawdzone.",
+      "href": "/teletechnika"
+    },
+    {
+      "icon": "smart",
+      "title": "Smart home",
+      "text": "Sterowanie światłem, roletami i ogrzewaniem. Planuję to razem z instalacją, bo wtedy kosztuje najmniej.",
+      "href": "/teletechnika"
+    }
+  ]
+}

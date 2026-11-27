@@ -1,0 +1,165 @@
+.list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 28px 28px 32px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.2s;
+}
+
+.item:has(a):hover {
+  background: var(--paper);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.item:has(a):hover .icon {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.item p {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.link {
+  text-decoration: none;
+}
+
+/* The whole card is clickable; the link text stays the accessible name. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.item:has(a):hover h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.dark,
+.dark .item {
+  border-color: var(--line-dark);
+}
+
+.dark .item:has(a):hover {
+  background: var(--graphite-2);
+}
+
+.dark .icon {
+  background: var(--graphite);
+}
+
+.dark .item p {
+  color: var(--muted-dark);
+}
+
+/* Call-to-action cell: fills the last row of the grid. */
+.cta {
+  background: var(--signal);
+  color: var(--ink);
+  align-content: end;
+}
+
+.cta p,
+.dark .cta p {
+  color: var(--ink);
+}
+
+.ctaBtn {
+  justify-self: start;
+  margin-top: 8px;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.ctaBtn:hover {
+  background: var(--graphite);
+  border-color: var(--graphite);
+}
+
+/* Rows: two columns of plain rows divided by rules, for the service pages. */
+.rows {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 72px);
+  border: 0;
+}
+
+.rows .item {
+  grid-template-columns: 48px 1fr;
+  column-gap: 20px;
+  padding: 26px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows .icon {
+  grid-row: span 2;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.rows .item h3 {
+  align-self: center;
+}
+
+@media (max-width: 1000px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .rows {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .item {
+    padding: 22px 20px 24px;
+    grid-template-columns: 48px 1fr;
+    column-gap: 16px;
+  }
+
+  .icon {
+    grid-row: span 2;
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .cta {
+    grid-template-columns: 1fr;
+  }
+}

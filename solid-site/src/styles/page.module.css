@@ -1,0 +1,219 @@
+/* Shared blocks for the inner pages. */
+
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.twoColWide {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+
+.stack {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  justify-items: start;
+}
+
+.stack > p {
+  max-width: 38em;
+}
+
+.stack > p:not(:global(.lead)) {
+  color: var(--muted);
+}
+
+:global(.section-dark) .stack > p:not(:global(.lead)) {
+  color: var(--muted-dark);
+}
+
+.checklist {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.checklist li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.checklist svg {
+  margin-top: 2px;
+  padding: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--signal);
+  color: var(--ink);
+  stroke-width: 3;
+}
+
+.checklist strong {
+  display: block;
+}
+
+.checklist span {
+  color: var(--muted);
+}
+
+:global(.section-dark) .checklist span {
+  color: var(--muted-dark);
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.panelDark {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.panel h3 {
+  font-size: 1.45rem;
+}
+
+.photo img {
+  width: 100%;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.photo4x3 img {
+  aspect-ratio: 4 / 3;
+}
+
+.photoTall img {
+  aspect-ratio: 4 / 5;
+}
+
+.caption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* A row of numbered-free facts with a big value. */
+.stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.stats li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 26px 24px;
+  background: var(--paper);
+  border-top: 4px solid var(--ink);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+
+:global(.section-paper) .stats li {
+  background: var(--white);
+}
+
+.stats strong {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.stats span {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.table th,
+.table td {
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  width: 240px;
+}
+
+.table td {
+  color: var(--muted);
+}
+
+.links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* On grey sections the cards are white, so they never melt into the background. */
+:global(.section-paper) .links a {
+  background: var(--white);
+}
+
+.links a:hover,
+:global(.section-paper) .links a:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.links a svg {
+  flex: none;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.links a:hover svg {
+  transform: translateX(4px);
+  color: var(--signal);
+}
+
+@media (max-width: 900px) {
+  .twoCol,
+  .twoColWide {
+    grid-template-columns: 1fr;
+  }
+}
+
+.note {
+  margin-top: 24px;
+  max-width: 44em;
+  color: var(--muted);
+}

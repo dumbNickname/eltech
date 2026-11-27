@@ -1,0 +1,82 @@
+.cards {
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  gap: 2px 18px;
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  background: var(--graphite-2);
+  border: 1px solid var(--line-dark);
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.card:first-child {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+}
+
+.card svg {
+  grid-row: span 2;
+  width: 52px;
+  height: 52px;
+  padding: 13px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.card:hover {
+  border-color: var(--white);
+}
+
+.card:first-child:hover {
+  background: var(--signal-hover);
+  border-color: var(--signal-hover);
+}
+
+.cardLabel {
+  font-size: 0.9rem;
+}
+
+.card strong {
+  font-family: var(--font-head);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.15;
+}
+
+.card strong.email {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  overflow-wrap: anywhere;
+}
+
+.nap {
+  display: grid;
+  gap: 4px;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-style: normal;
+}
+
+.nap strong {
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+}
+
+.nap a {
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.hoursTitle {
+  margin-top: 12px;
+  font-weight: 700;
+}

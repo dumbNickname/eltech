@@ -1,0 +1,101 @@
+{
+  "poddasze-rozprowadzenie": {
+    "width": 4000,
+    "height": 2252,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "rozdzielnica-mieszkaniowa": {
+    "width": 2252,
+    "height": 4000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "korytarz-trasy-kablowe": {
+    "width": 2252,
+    "height": 4000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "rozdzielnica-duza": {
+    "width": 6120,
+    "height": 8160,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "antresola-oswietlenie": {
+    "width": 4000,
+    "height": 2252,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "dom-wieczorem": {
+    "width": 4000,
+    "height": 3000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "salon-antresola": {
+    "width": 4000,
+    "height": 3000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "kuchnia-oswietlenie": {
+    "width": 4000,
+    "height": 3000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "rozprowadzenie-ceramika": {
+    "width": 4000,
+    "height": 3000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "rozprowadzenie-silikaty": {
+    "width": 4000,
+    "height": 3000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wykop-kabel-ziemny": {
+    "width": 3000,
+    "height": 4000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  }
+}

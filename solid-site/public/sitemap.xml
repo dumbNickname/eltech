@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://eltech-rosochacki.pl/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://eltech-rosochacki.pl/instalacje-elektryczne/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eltech-rosochacki.pl/teletechnika/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eltech-rosochacki.pl/dla-domu/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eltech-rosochacki.pl/dla-deweloperow/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eltech-rosochacki.pl/rozdzielnice/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eltech-rosochacki.pl/pomiary-elektryczne/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eltech-rosochacki.pl/realizacje/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eltech-rosochacki.pl/images/realizacje/dom-wieczorem-1600.jpg</image:loc>
+      <image:title>Oświetlenie domu jednorodzinnego</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://eltech-rosochacki.pl/images/realizacje/kuchnia-oswietlenie-1600.jpg</image:loc>
+      <image:title>Kuchnia z wyspą i salon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://eltech-rosochacki.pl/images/realizacje/salon-antresola-1600.jpg</image:loc>
+      <image:title>Salon z antresolą</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://eltech-rosochacki.pl/images/realizacje/antresola-oswietlenie-1600.jpg</image:loc>
+      <image:title>Antresola przed odbiorem</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://eltech-rosochacki.pl/images/realizacje/rozdzielnica-duza-1600.jpg</image:loc>
+      <image:title>Rozdzielnica w domu jednorodzinnym</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://eltech-rosochacki.pl/images/realizacje/rozdzielnica-mieszkaniowa-1600.jpg</image:loc>
+      <image:title>Rozdzielnica przed podłączeniem</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://eltech-rosochacki.pl/images/realizacje/korytarz-trasy-kablowe-1600.jpg</image:loc>
+      <image:title>Trasy kablowe w korytarzu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://eltech-rosochacki.pl/images/realizacje/rozprowadzenie-silikaty-1600.jpg</image:loc>
+      <image:title>Rozprowadzenie w stanie surowym</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://eltech-rosochacki.pl/images/realizacje/rozprowadzenie-ceramika-1600.jpg</image:loc>
+      <image:title>Puszki na ścianie z pustaków</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://eltech-rosochacki.pl/images/realizacje/poddasze-rozprowadzenie-1600.jpg</image:loc>
+      <image:title>Poddasze w stanie surowym</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://eltech-rosochacki.pl/images/realizacje/wykop-kabel-ziemny-1600.jpg</image:loc>
+      <image:title>Kabel ziemny w wykopie</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://eltech-rosochacki.pl/o-firmie/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eltech-rosochacki.pl/kontakt/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eltech-rosochacki.pl/polityka-prywatnosci/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.2</priority>
+  </url>
+</urlset>

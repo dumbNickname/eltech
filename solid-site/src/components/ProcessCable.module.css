@@ -1,0 +1,215 @@
+.cable {
+  --lanes: 60px;
+  --delay: 0.45s;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  counter-reset: none;
+}
+
+.step {
+  position: relative;
+  padding-bottom: calc(var(--lanes) + 8px);
+}
+
+.text {
+  position: relative;
+  padding: 0 24px 22px 64px;
+  min-height: 150px;
+}
+
+.step[data-core="sheath"] .text {
+  padding-left: 0;
+}
+
+.text h3 {
+  margin-bottom: 8px;
+}
+
+.text p {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* Marker sleeve on the core, like the ones in a real distribution board. */
+.label {
+  position: absolute;
+  left: 20px;
+  top: 40px;
+  min-width: 36px;
+  padding: 1px 6px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 18px;
+  z-index: 1;
+}
+
+.riser {
+  position: absolute;
+  left: 33.5px;
+  width: 9px;
+  top: 18px;
+  bottom: var(--lanes);
+  background: var(--core);
+}
+
+/* Bare copper end of the core. */
+.riser::before {
+  content: "";
+  position: absolute;
+  left: 2.5px;
+  top: -14px;
+  width: 4px;
+  height: 14px;
+  background: #c9874b;
+}
+
+.step[data-core="l"] {
+  --core: var(--core-l);
+}
+
+.step[data-core="n"] {
+  --core: var(--core-n);
+}
+
+.step[data-core="pe"] .riser {
+  background: repeating-linear-gradient(180deg, var(--core-pe-g) 0 12px, var(--core-pe-y) 12px 22px);
+}
+
+.lanesH {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--lanes);
+}
+
+.lanesV {
+  display: none;
+}
+
+.sheath {
+  fill: none;
+  stroke: var(--cable);
+  stroke-width: 34px;
+}
+
+.sheathEnd {
+  stroke-linecap: round;
+}
+
+/* The marking printed along a real installation cable. */
+.print {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.core,
+.peStripe,
+.copper {
+  fill: none;
+  stroke-width: 9px;
+}
+
+.l {
+  stroke: var(--core-l);
+}
+
+.n {
+  stroke: var(--core-n);
+}
+
+.pe {
+  stroke: var(--core-pe-g);
+}
+
+.peStripe {
+  stroke: var(--core-pe-y);
+  stroke-dasharray: 10 12;
+}
+
+.copper {
+  stroke: #c9874b;
+  stroke-width: 4px;
+}
+
+/* Draw-in, only once motion.ts has marked the list (never without JS). */
+.cable:global(.reveal) {
+  opacity: 1;
+  transform: none;
+}
+
+.cable:global(.reveal) .lanesH,
+.cable:global(.reveal) .lanesV {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--delay) linear;
+  transition-delay: calc(var(--i) * var(--delay));
+}
+
+.cable:global(.reveal) .lanesV {
+  clip-path: inset(0 0 100% 0);
+}
+
+.cable:global(.reveal) .riser {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.35s var(--ease-out);
+  transition-delay: calc(var(--i) * var(--delay) + 0.3s);
+}
+
+.cable:global(.reveal) .text {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s, transform 0.5s var(--ease-out);
+  transition-delay: calc(var(--i) * var(--delay) + 0.35s);
+}
+
+.cable:global(.reveal.revealed) .lanesH,
+.cable:global(.reveal.revealed) .lanesV,
+.cable:global(.reveal.revealed) .riser {
+  clip-path: inset(0 0 0 0);
+}
+
+.cable:global(.reveal.revealed) .text {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .cable {
+    grid-template-columns: 1fr;
+  }
+
+  .step {
+    padding: 0 0 0 84px;
+  }
+
+  .text,
+  .step[data-core="sheath"] .text {
+    padding: 22px 0 30px;
+    min-height: 0;
+  }
+
+  .label,
+  .riser,
+  .lanesH {
+    display: none;
+  }
+
+  .lanesV {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 72px;
+    height: 100%;
+  }
+}

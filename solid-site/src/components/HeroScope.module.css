@@ -1,0 +1,146 @@
+.scope {
+  position: relative;
+  background: var(--graphite-2);
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  padding: 14px 14px 0;
+  box-shadow: inset 0 0 0 6px #141618;
+}
+
+.screen {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 192 / 144;
+  touch-action: pan-y;
+  cursor: grab;
+  border-radius: 8px;
+  background: #111315;
+  overflow: hidden;
+}
+
+.screen:active {
+  cursor: grabbing;
+}
+
+.grid {
+  fill: none;
+  stroke: #24282c;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.axis {
+  fill: none;
+  stroke: #3a3f44;
+  stroke-width: 1px;
+  stroke-dasharray: 3 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.e path {
+  fill: var(--white);
+}
+
+.wave {
+  fill: none;
+  stroke: var(--signal);
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+/* Set by scope-motion.ts while the intro runs. */
+.e[data-state="hidden"] {
+  clip-path: inset(0 100% 0 0);
+}
+
+.e[data-state="in"] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.55s var(--ease-out);
+}
+
+.readout {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 4px 28px;
+  margin: 0;
+  padding: 14px 6px 16px;
+}
+
+.readout div {
+  min-width: 0;
+}
+
+.readout dt {
+  font-size: 0.8rem;
+  color: #9da2a8;
+}
+
+.readout dd {
+  margin: 2px 0 0;
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.who {
+  text-align: right;
+}
+
+.who dd {
+  font-size: 1.05rem;
+  white-space: normal;
+}
+
+.hint {
+  position: absolute;
+  left: 30px;
+  top: 26px;
+  font-size: 0.82rem;
+  color: #9da2a8;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+.hint[data-done] {
+  opacity: 0;
+}
+
+@media (max-width: 520px) {
+  .readout {
+    grid-template-columns: auto auto;
+  }
+
+  .who {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .hint {
+    left: 24px;
+    top: 20px;
+  }
+}
+
+/* Phones: a small scope under the text, so the hero still fits on one screen. */
+@media (max-width: 600px) {
+  .scope {
+    width: min(260px, 72%);
+    padding: 8px 8px 0;
+    box-shadow: inset 0 0 0 4px #141618;
+  }
+
+  .readout {
+    display: none;
+  }
+
+  .screen {
+    margin-bottom: 8px;
+  }
+
+  .hint {
+    display: none;
+  }
+}

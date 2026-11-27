@@ -1,0 +1,240 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(12 13 14 / 0.94);
+  color: var(--white);
+  border-bottom: 1px solid #1d2023;
+  backdrop-filter: saturate(1.2) blur(10px);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--header-h);
+}
+
+.brand {
+  display: block;
+  flex: none;
+  color: var(--white);
+  padding: 6px 0;
+}
+
+.logo {
+  height: 26px;
+  width: auto;
+}
+
+.nav {
+  margin-left: auto;
+}
+
+.nav ul {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+
+.navLink {
+  position: relative;
+  display: block;
+  padding: 10px 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e3e5e7;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  height: 3px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.navLink:hover {
+  color: var(--white);
+}
+
+.navLink:hover::after,
+.navLink[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.navLink[aria-current="page"] {
+  color: var(--white);
+}
+
+.call {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.callShort {
+  display: none;
+}
+
+.menuButton {
+  display: none;
+  width: 48px;
+  height: 48px;
+  margin-right: -10px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  place-items: center;
+}
+
+.burger,
+.burger::before,
+.burger::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+}
+
+.burger {
+  position: relative;
+}
+
+.burger::before,
+.burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.burger::before {
+  top: -7px;
+}
+
+.burger::after {
+  top: 7px;
+  width: 16px;
+}
+
+@media (max-width: 1180px) {
+  .nav {
+    display: none;
+  }
+
+  .call {
+    margin-left: auto;
+  }
+
+  .menuButton {
+    display: grid;
+  }
+}
+
+@media (max-width: 520px) {
+  .bar {
+    gap: 12px;
+  }
+
+  .logo {
+    height: 22px;
+  }
+
+  .callNumber {
+    display: none;
+  }
+
+  .callShort {
+    display: inline;
+  }
+}
+
+/* ---------- mobile menu (modal dialog) ---------- */
+.menu {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0 var(--gutter) 32px;
+  border: 0;
+  background: var(--ink);
+  color: var(--white);
+  overflow-y: auto;
+}
+
+.menu::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.menu[open] {
+  animation: menuIn 0.28s var(--ease-out);
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+.menuTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+}
+
+.menuClose {
+  width: 48px;
+  height: 48px;
+  margin-right: -10px;
+  border: 0;
+  background: transparent;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--white);
+}
+
+.menuList {
+  list-style: none;
+  margin-top: 8px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.menuList a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line-dark);
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menuList a[aria-current="page"] {
+  box-shadow: inset 4px 0 0 var(--signal);
+  padding-left: 14px;
+}
+
+.menuContact {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.menuHours {
+  color: var(--muted-dark);
+  font-size: 0.95rem;
+}

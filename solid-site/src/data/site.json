@@ -1,0 +1,49 @@
+{
+  "name": "ElTech",
+  "legalName": "ElTech Krzysztof Rosochacki",
+  "title": "Elektryk Wrocław: instalacje elektryczne i teletechnika | ElTech",
+  "description": "Instalacje elektryczne i teletechniczne we Wrocławiu i okolicach: nowe instalacje, rozdzielnice, pomiary, alarmy, monitoring, domofony i sieci LAN. Domy, mieszkania i inwestycje deweloperskie. Tel. 601 374 742.",
+  "url": "https://eltech-rosochacki.pl",
+  "owner": {
+    "name": "Krzysztof Rosochacki",
+    "firstName": "Krzysztof",
+    "jobTitle": "Elektryk, właściciel firmy ElTech",
+    "knowsAbout": [
+      "Instalacje elektryczne",
+      "Rozdzielnice elektryczne",
+      "Pomiary elektryczne",
+      "Instalacje teletechniczne",
+      "Systemy alarmowe",
+      "Monitoring CCTV",
+      "Domofony i wideodomofony",
+      "Sieci LAN",
+      "Smart home"
+    ]
+  },
+  "phone": "+48 601 374 742",
+  "phoneDisplay": "601 374 742",
+  "phoneHref": "tel:+48601374742",
+  "email": "eltechrosochacki@gmail.com",
+  "address": {
+    "street": "ul. Sarbinowska 17/17",
+    "postalCode": "54-320",
+    "city": "Wrocław",
+    "district": "Fabryczna"
+  },
+  "geo": { "lat": 51.1270583, "lng": 16.9458842 },
+  "nip": "8871569285",
+  "regon": "891467156",
+  "foundingDate": "2021-10-15",
+  "foundingYear": 2021,
+  "rzetelnaFirmaUrl": "https://eltech-instalacjeelektryczne.rzetelnafirma.pl/",
+  "googleMapsUrl": "https://maps.app.goo.gl/SHYYQj6U3BvsMNGJ6",
+  "googlePlaceUrl": "https://www.google.com/maps/place/?q=place_id:ChIJl_OWSZDrD0cRr3P4ycHiLyg",
+  "googleReviewUrl": "https://search.google.com/local/writereview?placeid=ChIJl_OWSZDrD0cRr3P4ycHiLyg",
+  "hours": [
+    { "label": "Pon.–pt.", "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "18:00" },
+    { "label": "Sobota", "days": ["Saturday"], "opens": "08:00", "closes": "18:00" }
+  ],
+  "hoursShort": "pon.–pt. 7:30–18:00, sob. 8:00–18:00",
+  "areaServed": ["Wrocław", "Powiat wrocławski", "Oleśnica", "Oława", "Trzebnica", "Środa Śląska", "Sobótka", "Kąty Wrocławskie", "Siechnice", "Długołęka", "Kobierzyce", "Czernica", "Miękinia"],
+  "logo": "symbol-tile.png"
+}

@@ -1,0 +1,29 @@
+.list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 26px;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.stars {
+  color: var(--ink);
+  letter-spacing: 2px;
+}
+
+.card blockquote {
+  margin: 0;
+}
+
+.author {
+  color: var(--muted);
+  font-size: 0.92rem;
+}

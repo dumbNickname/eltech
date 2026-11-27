@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+solid-site/dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+.ipynb_checkpoints/
+.aider*
+
+# Original full-size photos (the site uses the optimised copies in solid-site/public/images/)
+photos/originals/
+
+# Cook screenshots (local only)
+cook/stills/
+cook/compare/

@@ -1,0 +1,77 @@
+.band {
+  position: relative;
+  background: var(--signal);
+  color: var(--ink);
+  padding: clamp(48px, 6vw, 80px) 0;
+  overflow: hidden;
+}
+
+/* One faint sine period across the band, the same as the section edges. */
+.band::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -10px 0;
+  height: 90px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 45 C240 -15 480 -15 720 45 S1200 105 1440 45' fill='none' stroke='%230c0d0e' stroke-opacity='.1' stroke-width='14'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 32px 56px;
+  align-items: center;
+}
+
+.copy h2 {
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  margin-bottom: 16px;
+}
+
+.copy p {
+  font-size: 1.12rem;
+  max-width: 34em;
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+  justify-items: stretch;
+}
+
+.big {
+  min-height: 64px;
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+}
+
+.big svg {
+  width: 24px;
+  height: 24px;
+  color: var(--signal);
+}
+
+.mail {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.mail:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.hours {
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+}

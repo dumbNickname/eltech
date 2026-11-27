@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "dom-wieczorem",
+    "category": "gotowe",
+    "date": "2024-11",
+    "title": "Oświetlenie domu jednorodzinnego",
+    "alt": "Nowoczesny dom jednorodzinny o zmierzchu, podświetlona elewacja, wiata i wjazd, przed domem szary samochód firmowy",
+    "caption": "Dom jednorodzinny: oświetlenie elewacji, wiaty i wjazdu. Instalacja od stanu surowego do odbioru."
+  },
+  {
+    "slug": "kuchnia-oswietlenie",
+    "category": "gotowe",
+    "date": "2024-12",
+    "title": "Kuchnia z wyspą i salon",
+    "alt": "Jasna kuchnia z wyspą połączona z salonem, szynoprzewody z reflektorami, oczka w suficie i lampy wiszące nad stołem",
+    "caption": "Szynoprzewody, oczka, linie LED i lampy nad stołem. Każda strefa na osobnym obwodzie."
+  },
+  {
+    "slug": "salon-antresola",
+    "category": "gotowe",
+    "date": "2024-12",
+    "title": "Salon z antresolą",
+    "alt": "Salon na dwóch poziomach widziany z antresoli, lampy na długich przewodach, podświetlona ściana TV i kinkiety",
+    "caption": "Lampy zwieszane z antresoli, podświetlenie ściany TV i kinkiety przy oknach."
+  },
+  {
+    "slug": "antresola-oswietlenie",
+    "category": "gotowe",
+    "date": "2024-10",
+    "title": "Antresola przed odbiorem",
+    "alt": "Pusta biała antresola ze szklaną balustradą, rząd oczek w suficie i przewody pod lampy wiszące",
+    "caption": "Oczka i wypusty pod lampy wiszące gotowe, osprzęt zamontowany, przed sprzątaniem."
+  },
+  {
+    "slug": "rozdzielnica-duza",
+    "category": "rozdzielnice",
+    "date": "2024-09",
+    "title": "Rozdzielnica w domu jednorodzinnym",
+    "alt": "Duża biała rozdzielnica podtynkowa z kilkoma rzędami wyłączników nadprądowych i różnicowoprądowych, każdy rząd opisany",
+    "caption": "Kilka rzędów zabezpieczeń, różnicówki na grupy obwodów, wszystko opisane i z zapasem miejsca."
+  },
+  {
+    "slug": "rozdzielnica-mieszkaniowa",
+    "category": "rozdzielnice",
+    "date": "2024-04",
+    "title": "Rozdzielnica przed podłączeniem",
+    "alt": "Biała rozdzielnica natynkowa na ścianie w stanie surowym, pod nią korytka kablowe i zwój przewodów",
+    "caption": "Obudowa na miejscu, korytka do podłogi, przewody czekają na podłączenie."
+  },
+  {
+    "slug": "korytarz-trasy-kablowe",
+    "category": "surowy",
+    "date": "2024-05",
+    "title": "Trasy kablowe w korytarzu",
+    "alt": "Długi korytarz w budynku w stanie surowym, wzdłuż ścian i pod stropem równo poprowadzone przewody i rury osłonowe",
+    "caption": "Przewody poprowadzone równo, w pionie i poziomie, zanim wejdą tynkarze."
+  },
+  {
+    "slug": "rozprowadzenie-silikaty",
+    "category": "surowy",
+    "date": "2025-03",
+    "title": "Rozprowadzenie w stanie surowym",
+    "alt": "Pomieszczenie z bloczków silikatowych, osadzone puszki elektryczne na ścianach i przewody w bruzdach",
+    "caption": "Puszki osadzone na jednej wysokości, przewody w bruzdach. Gotowe pod tynk."
+  },
+  {
+    "slug": "rozprowadzenie-ceramika",
+    "category": "surowy",
+    "date": "2025-02",
+    "title": "Puszki na ścianie z pustaków",
+    "alt": "Ściana z czerwonych pustaków ceramicznych z osadzonymi puszkami elektrycznymi przy podłodze, obok duże okno",
+    "caption": "Gniazda tam, gdzie staną meble. Ustalamy to przed bruzdowaniem, nie po."
+  },
+  {
+    "slug": "poddasze-rozprowadzenie",
+    "category": "surowy",
+    "date": "2024-04",
+    "title": "Poddasze w stanie surowym",
+    "alt": "Poddasze z bloczków pod skosem dachu, na ścianie osadzone puszki elektryczne",
+    "caption": "Poddasze pod skosami: puszki i wypusty przed zabudową płytami."
+  },
+  {
+    "slug": "wykop-kabel-ziemny",
+    "category": "zewnatrz",
+    "date": "2025-03",
+    "title": "Kabel ziemny w wykopie",
+    "alt": "Wąski wykop wzdłuż drogi i ogrodzenia, na dnie niebieska rura osłonowa z kablem",
+    "caption": "Zasilanie poprowadzone w ziemi, w rurze osłonowej, na właściwej głębokości."
+  }
+]

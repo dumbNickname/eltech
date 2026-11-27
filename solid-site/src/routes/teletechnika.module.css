@@ -1,0 +1,50 @@
+.plan {
+  list-style: none;
+  display: grid;
+  border-top: 1px solid var(--line-dark);
+}
+
+.plan li {
+  display: grid;
+  grid-template-columns: 44px auto 1fr;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.plan svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--graphite);
+  color: var(--white);
+}
+
+.plan li:first-child svg {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.plan strong {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+}
+
+.plan span {
+  color: var(--muted-dark);
+  text-align: right;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 520px) {
+  .plan li {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .plan span {
+    grid-column: 2;
+    text-align: left;
+  }
+}

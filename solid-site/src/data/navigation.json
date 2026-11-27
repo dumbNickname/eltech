@@ -1,0 +1,25 @@
+{
+  "main": [
+    { "label": "Instalacje elektryczne", "href": "/instalacje-elektryczne" },
+    { "label": "Teletechnika", "href": "/teletechnika" },
+    { "label": "Dla domu", "href": "/dla-domu" },
+    { "label": "Dla deweloperów", "href": "/dla-deweloperow" },
+    { "label": "Realizacje", "href": "/realizacje" },
+    { "label": "O firmie", "href": "/o-firmie" },
+    { "label": "Kontakt", "href": "/kontakt" }
+  ],
+  "services": [
+    { "label": "Instalacje elektryczne", "href": "/instalacje-elektryczne" },
+    { "label": "Teletechnika", "href": "/teletechnika" },
+    { "label": "Rozdzielnice", "href": "/rozdzielnice" },
+    { "label": "Pomiary elektryczne", "href": "/pomiary-elektryczne" }
+  ],
+  "footer": [
+    { "label": "Dla domu", "href": "/dla-domu" },
+    { "label": "Dla deweloperów", "href": "/dla-deweloperow" },
+    { "label": "Realizacje", "href": "/realizacje" },
+    { "label": "O firmie", "href": "/o-firmie" },
+    { "label": "Kontakt", "href": "/kontakt" },
+    { "label": "Polityka prywatności", "href": "/polityka-prywatnosci" }
+  ]
+}
