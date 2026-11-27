@@ -46,12 +46,17 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # The Pages base path: "/eltech" on dumbnickname.github.io, "" once the custom domain is set.
+      # A build under a sub-path is noindex, so the github.io copy never gets indexed.
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Build site
         run: pnpm build
         working-directory: solid-site
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
