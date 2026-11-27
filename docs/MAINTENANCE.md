@@ -85,7 +85,7 @@ Not part of the build (run by hand when the source changes):
 - Orange `#FF4B1F` on white is about 3.2 : 1: only for big shapes, buttons and the wave, never small text. Text on orange is always black.
 
 **Motion and performance**
-- The H1 must stay the LCP element. HeroScope is server-rendered in its final pose; `scope-motion.ts` loads after `load` + idle. `motion.ts` only hides `[data-reveal]` elements that start below the fold, and only when JS runs and reduced motion is off, so the page is complete without JS.
+- The H1 must stay the LCP element. HeroScope is server-rendered in its final pose; `scope-motion.ts` loads after `load` + idle and only plays the intro and the 0.5 Hz breathing (the pointer "pluck" was dropped on 27.11.2026; new motion ideas are open). `motion.ts` only hides `[data-reveal]` elements that start below the fold, and only when JS runs and reduced motion is off, so the page is complete without JS.
 - three.js (`hero3d.ts`, about 560 KB) only loads on the dev server with `?v=3d` (`import.meta.env.DEV`); it is tree-shaken out of production builds.
 
 **Screenshots and checks (Playwright)**

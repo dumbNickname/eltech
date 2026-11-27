@@ -11,15 +11,9 @@
   width: 100%;
   height: auto;
   aspect-ratio: 192 / 144;
-  touch-action: pan-y;
-  cursor: grab;
   border-radius: 8px;
   background: #111315;
   overflow: hidden;
-}
-
-.screen:active {
-  cursor: grabbing;
 }
 
 .grid {
@@ -94,20 +88,6 @@
   white-space: normal;
 }
 
-.hint {
-  position: absolute;
-  left: 30px;
-  top: 26px;
-  font-size: 0.82rem;
-  color: #9da2a8;
-  pointer-events: none;
-  transition: opacity 0.6s;
-}
-
-.hint[data-done] {
-  opacity: 0;
-}
-
 @media (max-width: 520px) {
   .readout {
     grid-template-columns: auto auto;
@@ -116,11 +96,6 @@
   .who {
     grid-column: 1 / -1;
     text-align: left;
-  }
-
-  .hint {
-    left: 24px;
-    top: 20px;
   }
 }
 
@@ -138,9 +113,5 @@
 
   .screen {
     margin-bottom: 8px;
-  }
-
-  .hint {
-    display: none;
   }
 }

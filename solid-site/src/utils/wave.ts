@@ -7,7 +7,6 @@ export const E_WIDTH = logo.e.width;
 /** viewBox of the hero oscilloscope screen; the E sits at 0..104 × 0..100. */
 export const VIEW = { x: -44, y: -22, w: 192, h: 144 };
 /** Centre line of the arm may move this far from the axis before the ribbon touches a bar. */
-export const MAX_DEFLECTION = 50 - logo.e.bar - ARM.sw / 2 - 2;
 
 export interface WaveState {
   /** Amplitude in logo units. */
@@ -21,8 +20,6 @@ export interface WaveState {
   xb: number;
   /** Period of the free sine in logo units. */
   period: number;
-  /** Extra local displacement (the pluck), sampled per point. */
-  pluck?: (x: number) => number;
 }
 
 export const LOGO_POSE: WaveState = { amp: ARM.A, phase: 0, settle: 1, xa: ARM.x0, xb: E_WIDTH, period: E_WIDTH - ARM.x0 };
@@ -34,10 +31,7 @@ export function yAt(x: number, s: WaveState): number {
   const free = Math.sin((2 * Math.PI * (x - ARM.x0)) / s.period + s.phase);
   const inArm = u > 0 && u < 1;
   const windowed = inArm ? Math.sin(Math.PI * u) * Math.sin(2 * Math.PI * u + s.phase) : 0;
-  const y = ARM.cy - s.amp * ((1 - s.settle) * free + s.settle * windowed);
-  if (!s.pluck) return y;
-  // A plucked string stops at the bars instead of running into them.
-  return Math.max(ARM.cy - MAX_DEFLECTION, Math.min(ARM.cy + MAX_DEFLECTION, y + s.pluck(x)));
+  return ARM.cy - s.amp * ((1 - s.settle) * free + s.settle * windowed);
 }
 
 /** Centre line of the wave as an SVG path (drawn with a stroke of ARM.sw). */

@@ -7,7 +7,7 @@ import styles from "./HeroScope.module.css";
 // The hero's right column: the sine E on an oscilloscope screen. The server
 // renders the exact logo pose, so without JavaScript or with reduced motion it
 // is simply the logo. scope-motion.ts (loaded after first paint) plays the
-// intro, lets the wave breathe at 0.5 Hz and makes it pluckable.
+// intro and lets the wave breathe at 0.5 Hz.
 
 function graticule(): string {
   let d = "";
@@ -77,9 +77,6 @@ export default function HeroScope() {
           <dd>{site.owner.name}</dd>
         </div>
       </dl>
-      <p class={styles.hint} data-scope="hint" hidden>
-        Szarpnij falę kursorem albo palcem.
-      </p>
     </div>
   );
 }

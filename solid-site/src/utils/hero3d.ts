@@ -84,7 +84,7 @@ export function startHero3d(root: HTMLElement): (() => void) | null {
   const svg = root.querySelector("svg")!;
   const box = svg.getBoundingClientRect();
   canvas.setAttribute("aria-hidden", "true");
-  canvas.style.cssText = "display:block;width:100%;border-radius:8px;cursor:grab;touch-action:pan-y";
+  canvas.style.cssText = "display:block;width:100%;border-radius:8px";
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
   renderer.setSize(box.width, box.height, false);
   canvas.style.aspectRatio = `${box.width} / ${box.height}`;

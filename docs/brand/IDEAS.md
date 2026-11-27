@@ -11,5 +11,5 @@ The site is built on D "50 Hz" (`d-50hz/`). Before A, B, C, C2, E, F and G were 
 | G Wilk z przewodów | One wire that runs down the page and ends in a socket. | Not used: fights with the wave edges. Kept as an idea for a future "O firmie" page. |
 | G / E / F | Wolf (his tattoos), two old dogs. | Only as text in "O firmie" and the 404 page copy; no wolf drawing (D has no illustration style for it). Owner photo with the dogs asked for in `questions_owner.md`. |
 | A Przewód | Cable in a wall groove. | Not used. |
-| D itself | Wave as the section edge, pluckable wave, breathing at 0,5 Hz, opt-in "Na budowie leci" easter egg. | Wave edge and pluckable hero wave: yes. Easter egg waits for the owner's playlist link. |
+| D itself | Wave as the section edge, pluckable wave, breathing at 0,5 Hz, opt-in "Na budowie leci" easter egg. | Wave edge and breathing hero wave: yes. Pluck dropped 27.11.2026. Easter egg waits for the owner's playlist link. |
 | D itself | three.js extruded E (`d-50hz/animation.md`). | As an experiment on beta only: `?v=3d`. |
