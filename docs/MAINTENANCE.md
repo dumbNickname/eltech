@@ -46,7 +46,7 @@ The site works at the domain root and under any sub-path. One build variable con
 ## 3. Build pipeline (`pnpm build`)
 
 1. `scripts/check-internal-links.mjs`: fails on plain `<a href="/…">` in source; internal links must use `NavLink`.
-2. `scripts/generate-logo.mjs`: writes the logo SVGs and `src/data/logo.json`. Outputs are committed.
+2. `scripts/generate-logo.mjs`: writes the logo SVGs and `src/data/logo.json` from the vector parts in `scripts/logo/eltech-parts.json` (the owner's gift logo, traced). Outputs are committed.
 3. `scripts/generate-seo.mjs`: `sitemap.xml` (with image entries for `/realizacje`), `robots.txt`, `llms.txt`. Fails if the route files and its `PAGES` list differ.
 4. `vite build` + `prerender-crawler`: every route to `dist/client/<slug>/index.html` plus `404.html`. Fails on links to unknown pages or pages answering ≥ 400.
 5. `scripts/polish-html.mjs`: Polish typesetting on the HTML (nbsp after one-letter words, between numbers and units, after `ul.`/`tel.`). Rules and unit list in `polish-text.mjs` (includes `V, kV, Hz, A, mA, kW, kWh, W, MΩ, Ω, ms, mm², …`). Add new units there, not in copy. Hydration keeps the nbsp (verified).
@@ -82,11 +82,11 @@ Not part of the build (run by hand when the source changes):
 - `class="container prose"` breaks alignment: `.prose` max-width overrides the container. Nest `<div class="container"><div class="prose">`.
 - On `section-paper` (grey) sections cards must be white or they disappear; shared rules for this are in `page.module.css`.
 - Body text colour inside `page.stack` is `--muted` (dark sections `--muted-dark`); the `.lead` stays darker. Keep one body colour.
-- Orange `#FF4B1F` on white is about 3.2 : 1: only for big shapes, buttons and the wave, never small text. Text on orange is always black.
+- Orange `#FD5D02` on white is about 3.1 : 1: only for big shapes, buttons and the wave, never small text. Text on orange is always black.
 
 **Motion and performance**
 - The H1 must stay the LCP element. HeroScope is server-rendered in its final pose; `scope-motion.ts` loads after `load` + idle and only plays the intro and the 0.5 Hz breathing (the pointer "pluck" was dropped on 27.11.2026; new motion ideas are open). `motion.ts` only hides `[data-reveal]` elements that start below the fold, and only when JS runs and reduced motion is off, so the page is complete without JS.
-- three.js (`hero3d.ts`, about 560 KB) only loads on the dev server with `?v=3d` (`import.meta.env.DEV`); it is tree-shaken out of production builds.
+- The three.js hero experiment (`hero3d.ts`) was removed with the sine-E logo on 27.11.2026, together with the `three` dependency.
 
 **Screenshots and checks (Playwright)**
 - On the dev VM `sans-serif` / `system-ui` resolve to Liberation Mono. `tools/stills.cjs` injects Liberation Sans so screenshots look like a real sans. Real visitors get Segoe UI / SF / Roboto.
@@ -120,10 +120,9 @@ Style bans: no eyebrow labels, no monospace uppercase, no 01/02/03 counters, no 
 
 ## 8. Current state and open work (27.11.2026)
 
-Live: the full site with most round-1 fixes, still with the sine-E logo.
+Live: the full site with most round-1 fixes and the owner's gift logo (header, footer, favicon, OG; orange `#FD5D02`; the hero scope shows a plain sine). Logo details: `docs/brand/d-50hz/NOTES.md`.
 
 In progress, not pushed:
-1. **Gift logo becomes the main logo** (owner's choice). The mark (bolt in a socket frame) and the ElTech wordmark (orange "EL", black "Tech") go in the header, favicon and app icon; the tagline "INSTALACJE ELEKTRYCZNE I TELETECHNICZNE" only in larger lockups (footer, OG image); the name/phone line is print only. The source is a low-res JPEG with artefacts and has to be redrawn as SVG (on dark backgrounds the black parts turn white). The site orange moves to his (about `#F85800`, sample exactly from the redrawn file). The 50 Hz system (wave section edges, cable timeline, scope) stays as the supporting look; the hero scope will show the sine instead of the E. Then update `generate-logo.mjs`, `Logo.tsx`, icons, OG, the brand notes and this file.
-2. **"Jak wygląda zlecenie" cable** (`ProcessCable`): redesign after the old B design: a white jacket with a cut end showing the three cores and their copper, cores packed tight, smooth bends up to each step, copper tips, PE drawn as green with a yellow stripe along its length (no seams between steps). TSX rewritten, CSS still to do.
+1. **"Jak wygląda zlecenie" cable** (`ProcessCable`): redesign after the old B design: a white jacket with a cut end showing the three cores and their copper, cores packed tight, smooth bends up to each step, copper tips, PE drawn as green with a yellow stripe along its length (no seams between steps). TSX rewritten, CSS still to do.
 
 Remaining round-1 items: switchboard demo (empty top rail, add SPD; label overflow; mobile T button), Rozdzielnice duplicate switchboard photos, Pomiary "Uprawnienia" placeholder and left column, O firmie hero box width and "Na co możesz liczyć" layout, Kontakt mobile email wrap and area chips, 404 flatline across the width and footer spacing, Teletechnika photos (none yet), "Co wpływa na cenę" block on Instalacje elektryczne, a unique block per service page. After that: round 2 stills and critics, a no-JS and reduced-motion check, an independent code review, and the owner's answers to `questions_owner.md`.

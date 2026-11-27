@@ -1,41 +1,29 @@
 import { onSettled } from "solid-js";
-import logo from "~/data/logo.json";
 import site from "~/data/site.json";
-import { ARM, LOGO_POSE, VIEW, wavePath } from "~/utils/wave";
+import { REST, TRACE, VIEW, wavePath } from "~/utils/wave";
 import styles from "./HeroScope.module.css";
 
-// The hero's right column: the sine E on an oscilloscope screen. The server
-// renders the exact logo pose, so without JavaScript or with reduced motion it
-// is simply the logo. scope-motion.ts (loaded after first paint) plays the
-// intro and lets the wave breathe at 0.5 Hz.
+// The hero's right column: a 50 Hz sine on an oscilloscope screen. The server
+// renders the resting pose, so without JavaScript or with reduced motion the
+// screen is simply complete. scope-motion.ts (loaded after first paint) plays
+// the intro and lets the wave breathe at 0.5 Hz.
 
 function graticule(): string {
   let d = "";
-  for (let x = VIEW.x + 4; x <= VIEW.x + VIEW.w; x += 16) d += `M${x} ${VIEW.y}V${VIEW.y + VIEW.h}`;
-  for (let y = 50 - 64; y <= 50 + 64; y += 16) if (y > VIEW.y && y < VIEW.y + VIEW.h) d += `M${VIEW.x} ${y}H${VIEW.x + VIEW.w}`;
+  for (let x = VIEW.x + 16; x < VIEW.x + VIEW.w; x += 16) d += `M${x} ${VIEW.y}V${VIEW.y + VIEW.h}`;
+  for (let y = TRACE.cy % 16; y < VIEW.y + VIEW.h; y += 16) if (y > VIEW.y && y !== TRACE.cy) d += `M${VIEW.x} ${y}H${VIEW.x + VIEW.w}`;
   return d;
 }
 
 const GRID = graticule();
-const AXIS = `M${VIEW.x} 50H${VIEW.x + VIEW.w}`;
+const AXIS = `M${VIEW.x} ${TRACE.cy}H${VIEW.x + VIEW.w}`;
 
 export default function HeroScope() {
   let root!: HTMLDivElement;
 
   onSettled(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const scope = () => import("~/utils/scope-motion").then((m) => m.startScope(root));
-    // three.js experiment, only on the dev server and only when asked for (?v=3d).
-    const want3d = import.meta.env.DEV && new URLSearchParams(location.search).get("v") === "3d";
-    const start = want3d
-      ? () =>
-          import("~/utils/hero3d").then(
-            (m) => {
-              if (!m.startHero3d(root)) scope();
-            },
-            scope,
-          )
-      : scope;
+    const start = () => import("~/utils/scope-motion").then((m) => m.startScope(root));
     // After first paint and idle, so the H1 stays the first and largest paint.
     const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: object) => number }).requestIdleCallback;
     const later = () => (idle ? idle(start, { timeout: 1200 }) : setTimeout(start, 300));
@@ -49,15 +37,11 @@ export default function HeroScope() {
         class={styles.screen}
         viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`}
         role="img"
-        aria-label="Litera E z logo ElTech: środkowe ramię to jeden okres sinusoidy 50 Hz"
+        aria-label="Oscyloskop: sinusoida napięcia sieci 50 Hz"
       >
         <path class={styles.grid} d={GRID} />
         <path class={styles.axis} d={AXIS} />
-        <g class={styles.e} data-scope="frame">
-          <path d={logo.e.frame} />
-          <path d={logo.e.stub} />
-        </g>
-        <path class={styles.wave} data-scope="wave" d={wavePath(LOGO_POSE)} stroke-width={ARM.sw} />
+        <path class={styles.wave} data-scope="wave" d={wavePath(REST)} stroke-width={TRACE.sw} />
       </svg>
       <dl class={styles.readout}>
         <div>

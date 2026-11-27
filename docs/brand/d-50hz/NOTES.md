@@ -1,5 +1,17 @@
 # Kierunek D: „50 Hz”
 
+## Logo now (since 27.11.2026): the owner's gift logo
+
+The sine-E below is retired. The main logo is the one Krzysztof was given as a thank-you for his charity work (`input/ElTech blok-1.jpg`): an orange bolt through a charcoal socket frame, orange "EL" + charcoal "Tech", the tagline „INSTALACJE ELEKTRYCZNE I TELETECHNICZNE” between orange dashes, an orange swoosh on top and one fading from ink to orange below.
+
+- Vector redraw: `solid-site/scripts/logo/eltech-parts.json` (potrace trace of the JPEG; bolt, E, L and T refitted as straight polygons). `scripts/generate-logo.mjs` builds all files from it. Change the parts there, never the generated SVGs.
+- Lockups: header and favicon use the mark + wordmark only (`logo.svg`, `logo-dark.svg`, inline `<Logo>`); the tagline and swooshes appear only in large lockups (`logo-full*.svg`: footer, OG image). The name/phone line under his original is print only. Mark alone: `symbol.svg`; on a dark tile: `favicon.svg`, `symbol-tile.svg`.
+- On dark backgrounds the charcoal parts turn white; orange stays.
+- Colours: orange `#FD5D02` (median of the original's orange pixels; the site's `--signal`), charcoal `#1D2224`.
+- The 50 Hz system stays as the supporting look: wave section edges, the cable timeline and the hero oscilloscope (a plain full-width sine since the E is gone).
+
+## History: the sine-E (retired)
+
 **Pitch:** The middle arm of the E is one exact period of the 50 Hz sine that he actually delivers to every socket. Techno attitude, switchboard discipline.
 
 ## Pomysł
@@ -21,7 +33,7 @@
 - Under the attitude it stays serious: black, white, one signal colour, calm Inter body copy, plain tradesman language, a trust block next to the H1. Developers get a „Dla deweloperów” block with schedule, repeatable standard and one contact person.
 
 ## Paleta
-Czerń sieci #0C0D0E, Biel #FFFFFF, Jasny szary #F3F4F4, Szary kabla #8B9096 (surface for photo slots and cards, black text 6,4 : 1), Grafit #26292C (cards and frames on black), Sygnał #FF4B1F (the wave, buttons, status dot; text on it is always black). No lime, no gradients, no glow.
+Czerń sieci #0C0D0E, Biel #FFFFFF, Jasny szary #F3F4F4, Szary kabla #8B9096 (surface for photo slots and cards, black text 6,4 : 1), Grafit #26292C (cards and frames on black), Sygnał #FD5D02 (was #FF4B1F until the logo switch; the wave, buttons, status dot; text on it is always black, 6,7 : 1). No lime, no gradients, no glow.
 
 ## Fonty
 - Saira (OFL, Omnibus-Type), variable weight and width, used at 125 % width 700 / 500: headings, numbers. Squared sides with rounded insides, like the wordmark. Files in `fonts/` (`saira.css`, from Google Fonts).
@@ -33,7 +45,7 @@ Czerń sieci #0C0D0E, Biel #FFFFFF, Jasny szary #F3F4F4, Szary kabla #8B9096 (su
 - The wordmark is geometric and squared, close to the Eurostile/techno genre; ownability rests on the sine E.
 - Below 32 px the sine becomes a single hump; the exact period only reads from 32 px up. The hump E in the nav reads more like an arch than a wave.
 - The e tail is subtle; at small sizes it disappears, which is intended.
-- Signal orange on white is about 3,2 : 1: fine for the logo and big shapes, never for small text.
+- Signal orange on white is about 3,1 : 1: fine for the logo and big shapes, never for small text.
 
 ## Placeholdery (do uzupełnienia)
 Phone, opening hours, e-mail, NIP, owner's name, photo at the switchboard, photo with the dogs, SEP licences, years of experience, measurements (pomiary), PV, EV chargers, smart home, Instagram handle (`eltech.wroclaw` is a suggestion), playlist link and licence for the opt-in sound, photos from jobs.

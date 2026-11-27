@@ -31,25 +31,11 @@
   vector-effect: non-scaling-stroke;
 }
 
-.e path {
-  fill: var(--white);
-}
-
 .wave {
   fill: none;
   stroke: var(--signal);
-  stroke-linecap: butt;
+  stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-/* Set by scope-motion.ts while the intro runs. */
-.e[data-state="hidden"] {
-  clip-path: inset(0 100% 0 0);
-}
-
-.e[data-state="in"] {
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 0.55s var(--ease-out);
 }
 
 .readout {

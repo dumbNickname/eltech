@@ -27,14 +27,14 @@ const JOBS = [
     html: `<style>
       html,body{margin:0}
       body{width:1200px;height:630px;background:#0C0D0E;color:#fff;font-family:"Liberation Sans",Arial,sans-serif;box-sizing:border-box;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between}
-      .logo svg{height:64px;width:auto;display:block}
+      .logo svg{height:132px;width:auto;display:block;margin:-12px 0 0 -6px}
       h1{margin:0;font-size:92px;line-height:1.02;letter-spacing:-0.035em;font-weight:700}
-      h1 span{color:#FF4B1F;display:block}
+      h1 span{color:#FD5D02;display:block}
       p{margin:0;font-size:34px;color:#c9cdd1;display:flex;justify-content:space-between}
       p b{color:#fff}
-      .bar{position:absolute;left:0;right:0;bottom:0;height:14px;background:#FF4B1F}
+      .bar{position:absolute;left:0;right:0;bottom:0;height:14px;background:#FD5D02}
     </style>
-    <div class="logo">${svg("logo-dark.svg")}</div>
+    <div class="logo">${svg("logo-full-dark.svg")}</div>
     <h1><span>230 V, 50 Hz.</span>Reszta to moja robota.</h1>
     <p><span>Elektryk i teletechnik, Wrocław</span><b>601 374 742</b></p>
     <div class="bar"></div>`,

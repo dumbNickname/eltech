@@ -1,18 +1,12 @@
 import logo from "~/data/logo.json";
 
-interface LogoProps {
-  class?: string;
-  /** The hump version of the E for sizes under 32 px tall. */
-  small?: boolean;
-}
-
-// Inline wordmark: the ink parts take `currentColor`, the wave is always signal orange.
-export default function Logo(props: LogoProps) {
-  const art = () => (props.small ? logo.small : logo);
+// Inline mark + wordmark (scripts/generate-logo.mjs): the frame and "Tech" take
+// `currentColor`, the bolt and "EL" are always the logo orange.
+export default function Logo(props: { class?: string }) {
   return (
-    <svg class={props.class} viewBox={art().viewBox} role="img" aria-label="ElTech">
-      <path fill="#FF4B1F" d={art().wave} />
-      <path fill="currentColor" d={art().ink} />
+    <svg class={props.class} viewBox={logo.viewBox} role="img" aria-label="ElTech">
+      <path fill="currentColor" d={logo.ink} />
+      <path fill={logo.color} d={logo.signal} />
     </svg>
   );
 }

@@ -35,7 +35,7 @@ solid-site/                    the site
 
 ```bash
 cd solid-site
-pnpm dev                    # vite dev server (?v=3d shows the three.js hero experiment)
+pnpm dev                    # vite dev server
 pnpm typecheck              # tsc --noEmit
 pnpm build                  # check-internal-links → generate-logo → generate-seo → vite build → polish-html → inline-css
 BASE_PATH=/eltech pnpm build  # build for a sub-path (noindex)
@@ -56,12 +56,11 @@ No lint or test suite; typecheck + build + `check-site.cjs` are the checks. On t
 - **Copy:** no invented facts or promises (arrival times, free quotes, "I work alone", licence types, years in the trade). Missing facts go in `<span class="todo">[do uzupełnienia: …]</span>` and into `questions_owner.md`, never into a button or CTA.
 - **Facts** come from `site.json` only; never repeat a phone number, NIP or hours as a literal in a page.
 - **Reviews:** `reviews.json` holds real Google reviews only (first name + initial). The section and `aggregateRating` render only when it is non-empty.
-- **Brand:** see `docs/brand/d-50hz/NOTES.md`. Palette `#0C0D0E`, `#FFFFFF`, `#F3F4F4`, `#8B9096`, `#26292C`, orange `#FF4B1F` (moving to the gift logo's orange, about `#F85800`, with the logo switch). Text on orange is always black; orange is never small text on white. Cable colours only inside cable drawings: brown `#7A4A2A`, blue `#1F5FA8`, PE green `#2f9a4c` / yellow `#f2c230`. Breakers take inspiration from Hager devices but never use the name or logo.
-- **Logo (in transition):** the owner's gift logo (`input/ElTech blok-1.jpg`) becomes the main logo: mark + wordmark in the header and favicon, tagline only in large lockups (footer, OG), name/phone line print only. Until the SVG redraw lands, `generate-logo.mjs` still builds the sine-E logo. See `docs/MAINTENANCE.md` § 8.
+- **Brand:** see `docs/brand/d-50hz/NOTES.md`. Palette `#0C0D0E`, `#FFFFFF`, `#F3F4F4`, `#8B9096`, `#26292C`, orange `#FD5D02` (`--signal`, sampled from the gift logo). Text on orange is always black; orange is never small text on white. Cable colours only inside cable drawings: brown `#7A4A2A`, blue `#1F5FA8`, PE green `#2f9a4c` / yellow `#f2c230`. Breakers take inspiration from Hager devices but never use the name or logo.
+- **Logo:** the owner's gift logo (`input/ElTech blok-1.jpg`), redrawn as parts in `scripts/logo/eltech-parts.json`; `generate-logo.mjs` writes every logo SVG and `logo.json` from it (edit the parts, not the outputs). Header/favicon: mark + wordmark only (inline `Logo`); tagline and swooshes only in large lockups (`logo-full-dark.svg` as `<img>` in the footer, OG image). After logo changes rerun `generate-icons.cjs`.
 - **Style bans:** no eyebrow labels, no monospace uppercase, no 01/02/03 counters, no em dashes, no glows or particles, no long thin decorative lines.
 - **Layout:** on `section-paper` sections cards are white; one body text colour (`--muted`); nest `.prose` inside `.container` (never both classes on one element); avoid empty grid cells and orphan gallery tiles (use `ServiceList` `cta`, `Gallery` fill logic, ordered photo lists).
-- **Motion:** HeroScope is server-rendered in its final pose; `scope-motion.ts` loads after load/idle. `motion.ts` reveals only below-the-fold `[data-reveal]` elements and only with JS and without reduced motion, so every page is complete without JS. The H1 must stay the LCP element.
-- **three.js** (`src/utils/hero3d.ts`) loads only on the dev server with `?v=3d` (`import.meta.env.DEV`), never in a production build.
+- **Motion:** HeroScope (a plain 50 Hz sine on an oscilloscope) is server-rendered in its resting pose; `scope-motion.ts` loads after load/idle. `motion.ts` reveals only below-the-fold `[data-reveal]` elements and only with JS and without reduced motion, so every page is complete without JS. The H1 must stay the LCP element.
 - **Images:** `photos/process.py` writes `-480/-960/-1600` JPEG + AVIF and `photo-sizes.json`; `Photo.tsx` builds `<picture>` from it. Number plates and faces must be blurred before publishing.
 - **Icons/OG:** `scripts/generate-icons.cjs` (one-off, needs Playwright) rasterises `favicon-32.png`, `apple-touch-icon.png`, `symbol-tile.png` and `images/og-eltech.png` (convert to JPEG `og-eltech.jpg`).
 - **Visual changes:** check them in stills (desktop + mobile) before pushing; for bigger changes follow the cook loop in `cook/` (fresh critics, log in `ROUNDS.md`).

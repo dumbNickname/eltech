@@ -1,19 +1,15 @@
 // Hero oscilloscope motion, loaded after first paint (see HeroScope.tsx).
-// Intro (about 2.4 s, once per session): a flat trace across the screen grows
-// into a travelling sine, then narrows into the E's one windowed period while
-// the frame of the E wipes in. Idle: the wave breathes at 0.5 Hz (50 Hz slowed
-// down 100 times).
-import { ARM, E_WIDTH, VIEW, wavePath, type WaveState } from "./wave";
+// Intro (about 2.2 s, once per session): the flat trace grows into the sine
+// while it runs in from the right and slows down into the resting pose the
+// server rendered. Idle: the wave breathes at 0.5 Hz (50 Hz slowed down 100 times).
+import { TRACE, wavePath, type WaveState } from "./wave";
 
 const SEEN_KEY = "eltech_scope_intro";
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export function startScope(root: HTMLElement) {
   const wave = root.querySelector<SVGPathElement>('[data-scope="wave"]')!;
-  const frame = root.querySelector<SVGGElement>('[data-scope="frame"]')!;
   const volts = root.querySelector<HTMLElement>('[data-scope="volts"]')!;
   const hz = root.querySelector<HTMLElement>('[data-scope="hz"]')!;
 
@@ -25,10 +21,9 @@ export function startScope(root: HTMLElement) {
     /* private mode: play the intro every time */
   }
 
-  const INTRO = seen ? 0 : 2.4;
-  const left = VIEW.x;
-  const right = VIEW.x + VIEW.w;
-  if (INTRO) frame.dataset.state = "hidden";
+  const INTRO = seen ? 0 : 2.2;
+  // Total phase travelled during the intro: whole periods, so it lands on the rest pose.
+  const RUN = 2 * Math.PI * 3;
 
   // ---- readouts: mains is never exactly 230 V / 50 Hz ----
   let nextReadout = 0;
@@ -44,31 +39,21 @@ export function startScope(root: HTMLElement) {
   let last = 0;
   let clock = 0;
   let running = false;
-  let carrier = 0;
 
   const tick = (now: number) => {
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
     last = now;
     clock += dt;
 
-    const s: WaveState = { amp: ARM.A, phase: 0, settle: 1, xa: ARM.x0, xb: E_WIDTH, period: 68 };
+    const s: WaveState = { amp: TRACE.A, phase: 0 };
     if (clock < INTRO) {
-      const grow = easeOut(clamp01((clock - 0.35) / 0.9));
-      const shrink = easeInOut(clamp01((clock - 1.25) / 1.05));
-      carrier += dt * 7;
-      s.amp = ARM.A * grow;
-      s.settle = shrink;
-      s.phase = carrier * (1 - shrink);
-      s.xa = lerp(left, ARM.x0, shrink);
-      s.xb = lerp(right, E_WIDTH, shrink);
-      s.period = lerp(56, 68, shrink);
-      if (clock > 1.45 && frame.dataset.state === "hidden") frame.dataset.state = "in";
+      s.amp = TRACE.A * easeOut(clamp01((clock - 0.2) / 1.1));
+      s.phase = RUN * (1 - easeOut(clamp01(clock / INTRO)));
     } else {
-      if (frame.dataset.state === "hidden") frame.dataset.state = "in";
-      s.amp = ARM.A + 1.2 * Math.sin(2 * Math.PI * 0.5 * (clock - INTRO));
+      s.amp = TRACE.A + 1.6 * Math.sin(2 * Math.PI * 0.5 * (clock - INTRO));
     }
 
-    wave.setAttribute("d", wavePath(s, clock < INTRO ? 140 : 96));
+    wave.setAttribute("d", wavePath(s));
     readout(clock);
     if (running) raf = requestAnimationFrame(tick);
   };

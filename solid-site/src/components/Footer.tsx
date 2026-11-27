@@ -2,7 +2,6 @@ import { For } from "solid-js";
 import navigation from "~/data/navigation.json";
 import site from "~/data/site.json";
 import Icon from "./Icon";
-import Logo from "./Logo";
 import NavLink from "./NavLink";
 import styles from "./Footer.module.css";
 
@@ -12,9 +11,9 @@ export default function Footer() {
     <footer class={styles.footer}>
       <div class={`container ${styles.grid}`}>
         <div class={styles.about}>
-          <Logo class={styles.logo} />
+          <img class={styles.logo} src="logo-full-dark.svg" width="226" height="76" alt="ElTech, instalacje elektryczne i teletechniczne" loading="lazy" />
           <p>
-            Instalacje elektryczne i teletechniczne. Wrocław i okolice. Dzwonisz prosto do mnie, nie do biura.
+            Wrocław i okolice. Dzwonisz prosto do mnie, nie do biura.
           </p>
           <a class={styles.phone} href={site.phoneHref}>
             <Icon name="phone" />
